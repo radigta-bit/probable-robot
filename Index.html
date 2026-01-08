@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lomba Tarik Tambang Edukasi - IPAS Kelas 6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Layar Awal -->
+    <div id="startScreen" class="screen active">
+        <div class="start-container">
+            <h1 class="title">🏆 LOMBA TARIK TAMBANG</h1>
+            <h2>Ilmu Pengetahuan Alam & Sosial</h2>
+            <div class="subtitle">Pilih Bab Kurikulum Merdeka</div>
+            <div class="select-container">
+                <select id="chapterSelect">
+                    <option value="bab1">Bab 5 - Menjelajahi Bumi dan Antariksa</option>
+                    <option value="bab2">Bab 6 - Energi dan Pemanfaatannya</option>
+                    <option value="bab3">Bab 7 - Menjaga Bumi</option>
+                </select>
+            </div>
+            <div class="buttons">
+                <button id="fullscreenBtn" class="btn-primary">📱 Fullscreen</button>
+                <button id="startBtn" class="btn-success">🚀 MULAI GAME</button>
+            </div>
+            <div class="instructions">
+                <div>✅ Jawab BENAR = +1 poin</div>
+                <div>❌ Jawab SALAH = Lawan +1 poin</div>
+                <div>🏆 10 poin duluan MENANG!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layar Game -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <!-- TUG ROW - ANIMASI SINCRON -->
+            <div class="tug-row" id="tugRow">
+                <div class="player-station player1-station" id="player1Station">
+                    <div class="character player1-char" id="player1Char"></div>
+                    <div class="player-name">Pemain 1</div>
+                </div>
+                <div class="rope-game" id="ropeGame">
+                    <div class="rope-container">
+                        <div class="rope" id="rope">  
+                            <div class="rope-center" id="ropeCenter">🎀</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="player-station player2-station" id="player2Station">
+                    <div class="character player2-char" id="player2Char"></div>
+                    <div class="player-name">Pemain 2</div>
+                </div>
+            </div>
+
+            <!-- Soal + Skor -->
+            <div class="question-container" id="questionContainer">
+                <div class="question" id="questionText">Soal akan muncul di sini...</div>
+                <div class="score-display">
+                    <span id="scoreP1">P1: 0</span>
+                    <span id="scoreP2">P2: 0</span>
+                </div>
+            </div>
+
+            <!-- Jawaban 4x2 Grid -->
+            <div class="answers-container">
+                <div class="player-answers player1-answers" id="player1Answers">
+                    <div class="player-box player1-box">
+                        <div class="player-label">Pemain 1</div>
+                        <div class="answers-grid"></div>
+                    </div>
+                </div>
+                <div class="player-answers player2-answers" id="player2Answers">
+                    <div class="player-box player2-box">
+                        <div class="player-label">Pemain 2</div>
+                        <div class="answers-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="game-controls">
+            <button id="resetBtn" class="btn-secondary hidden">🔄 Reset Game</button>
+        </div>
+    </div>
+
+    <!-- Layar Akhir -->
+    <div id="endScreen" class="screen">
+        <div class="end-container">
+            <h2 id="winnerText">Selamat!</h2>
+            <div id="finalScore"></div>
+            <button id="restartBtn" class="btn-primary">🔄 Main Lagi</button>
+        </div>
+    </div>
+
+    <script src="questionData.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
